@@ -99,12 +99,16 @@ public class ResultsController implements Initializable {
             series.getData().add(new XYChart.Data<>("C", analysisResult.getNucleotideComposition().getCCount()));
             series.getData().add(new XYChart.Data<>("G", analysisResult.getNucleotideComposition().getGCount()));
             
+            barChart.getData().clear();
+            barChart.getData().add(series);
+            
             ObservableList<PieChart.Data> pieChartData = FXCollections.observableArrayList(
                     new PieChart.Data("A", analysisResult.getNucleotideComposition().getAPercentage()),
                     new PieChart.Data("T", analysisResult.getNucleotideComposition().getTPercentage()),
                     new PieChart.Data("C", analysisResult.getNucleotideComposition().getCPercentage()),
-                    new PieChart.Data("G", analysisResult.getNucleotideComposition().getAPercentage())
+                    new PieChart.Data("G", analysisResult.getNucleotideComposition().getGPercentage())
             );
+            pieChart.getData().clear();
             pieChart.setData(pieChartData);
 //            gcContentLbl.setText("" + analysisResult.getGcContent());
 //            percentageALbl.setText(analysisResult.getNucleotideComposition().getAPercentage()+"%");
