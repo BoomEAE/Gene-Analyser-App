@@ -7,45 +7,32 @@ package com.mycompany.geneanalyzer;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.chart.BarChart;
+import javafx.scene.chart.PieChart;
+import javafx.scene.chart.XYChart;
 import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
 
 /**
  * FXML Controller class
  *
- * @author Eric Andre Evsei
+ * @author deric
  */
 public class ResultsController implements Initializable {
 
     @FXML
     private ComboBox<DNASequence> comboBox;
     @FXML
-    private Label amountALbl;
+    private BarChart<String, Number> barChart;
     @FXML
-    private Label amountTLbl;
-    @FXML
-    private Label amountCLbl;
-    @FXML
-    private Label amountGLbl;
-    @FXML
-    private Label gcContentLbl;
-    @FXML
-    private Label percentageALbl;
-    @FXML
-    private Label percentageTLbl;
-    @FXML
-    private Label percentageCLbl;
-    @FXML
-    private Label percentageGLbl;
-
+    private PieChart pieChart;
+    
     private final SequenceCollection sequenceCollection = App.getGlobalSequenceCollection();
 
-    /**
-     * Initializes the controller class.
-     */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         
@@ -104,25 +91,35 @@ public class ResultsController implements Initializable {
         if(isSequenceValid){
             SequenceAnalyzer sequenceAnalyzer = new SequenceAnalyzer();
             AnalysisResult analysisResult = sequenceAnalyzer.analyze(rawSequence);
-            amountALbl.setText("" + analysisResult.getNucleotideComposition().getACount());
-            amountTLbl.setText("" + analysisResult.getNucleotideComposition().getTCount());
-            amountCLbl.setText("" + analysisResult.getNucleotideComposition().getCCount());
-            amountGLbl.setText("" + analysisResult.getNucleotideComposition().getGCount());
-            gcContentLbl.setText("" + analysisResult.getGcContent());
-            percentageALbl.setText(analysisResult.getNucleotideComposition().getAPercentage()+"%");
-            percentageTLbl.setText(analysisResult.getNucleotideComposition().getTPercentage()+"%");
-            percentageCLbl.setText(analysisResult.getNucleotideComposition().getCPercentage()+"%");
-            percentageGLbl.setText(analysisResult.getNucleotideComposition().getGPercentage()+"%");
+            XYChart.Series<String, Number> proteinSeries = new XYChart.Series<>();
+            
+            if (rawSequence.getId() == null) {
+                proteinSeries.setName("No id sequence");
+            } else {
+                proteinSeries.setName(rawSequence.getId());
+            }
+            
+            proteinSeries.getData().add(new XYChart.Data<>("A Count",
+                    analysisResult.getNucleotideComposition().getACount()));
+            
+            proteinSeries.getData().add(new XYChart.Data<>("T Count",
+                    analysisResult.getNucleotideComposition().getTCount()));
+            
+            proteinSeries.getData().add(new XYChart.Data<>("C Count",
+                    analysisResult.getNucleotideComposition().getCCount()));
+            
+            proteinSeries.getData().add(new XYChart.Data<>("G Count",
+                    analysisResult.getNucleotideComposition().getCCount()));
+            
+            ObservableList<PieChart.Data> pieChartData = FXCollections.observableArrayList(
+                    new PieChart.Data("A", analysisResult.getNucleotideComposition().getAPercentage()),
+                    new PieChart.Data("T", analysisResult.getNucleotideComposition().getTPercentage()),
+                    new PieChart.Data("C", analysisResult.getNucleotideComposition().getCPercentage()),
+                    new PieChart.Data("G", analysisResult.getNucleotideComposition().getGPercentage())
+            );
+//            gcContentLbl.setText("" + analysisResult.getGcContent());
         }else{
-            amountALbl.setText("N/A");
-            amountTLbl.setText("N/A");
-            amountCLbl.setText("N/A");
-            amountGLbl.setText("N/A");
-            gcContentLbl.setText("N/A");
-            percentageALbl.setText("N/A");
-            percentageTLbl.setText("N/A");
-            percentageCLbl.setText("N/A");
-            percentageGLbl.setText("N/A");
+
         }
     }
 }
