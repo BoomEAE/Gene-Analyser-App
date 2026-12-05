@@ -89,6 +89,7 @@ public class ResultsController implements Initializable {
             SequenceAnalyzer sequenceAnalyzer = new SequenceAnalyzer();
             AnalysisResult analysisResult = sequenceAnalyzer.analyze(rawSequence);
             XYChart.Series<String, Number> proteinSeries = new XYChart.Series<>();
+            NucleotideComposition comp = analysisResult.getNucleotideComposition();
             
             if (rawSequence.getId() == null) {
                 proteinSeries.setName("No id sequence");
@@ -96,24 +97,23 @@ public class ResultsController implements Initializable {
                 proteinSeries.setName(rawSequence.getId());
             }
             
-            proteinSeries.getData().add(new XYChart.Data<>("A Count",
-                    analysisResult.getNucleotideComposition().getACount()));
+            proteinSeries.getData().add(new XYChart.Data<>("A Count", comp.getACount()));
             
-            proteinSeries.getData().add(new XYChart.Data<>("T Count",
-                    analysisResult.getNucleotideComposition().getTCount()));
+            proteinSeries.getData().add(new XYChart.Data<>("T Count", comp.getTCount()));
             
-            proteinSeries.getData().add(new XYChart.Data<>("C Count",
-                    analysisResult.getNucleotideComposition().getCCount()));
+            proteinSeries.getData().add(new XYChart.Data<>("C Count", comp.getCCount()));
             
-            proteinSeries.getData().add(new XYChart.Data<>("G Count",
-                    analysisResult.getNucleotideComposition().getCCount()));
+            proteinSeries.getData().add(new XYChart.Data<>("G Count", comp.getGCount()));
             
-            ObservableList<PieChart.Data> pieChartData = FXCollections.observableArrayList(
-                    new PieChart.Data("A", analysisResult.getNucleotideComposition().getAPercentage()),
-                    new PieChart.Data("T", analysisResult.getNucleotideComposition().getTPercentage()),
-                    new PieChart.Data("C", analysisResult.getNucleotideComposition().getCPercentage()),
-                    new PieChart.Data("G", analysisResult.getNucleotideComposition().getGPercentage())
-            );
+                barChart.getData().clear();
+                barChart.getData().add(proteinSeries);
+            
+    pieChart.setData(FXCollections.observableArrayList(
+        new PieChart.Data("A", comp.getAPercentage()),
+        new PieChart.Data("T", comp.getTPercentage()),
+        new PieChart.Data("C", comp.getCPercentage()),
+        new PieChart.Data("G", comp.getGPercentage())
+    ));
 //            gcContentLbl.setText("" + analysisResult.getGcContent());
         }else{
 
