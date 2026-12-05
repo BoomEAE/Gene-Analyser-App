@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package derick.dnasequencedataclasses;
+package dataClasses;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -30,7 +30,7 @@ public class FastaConverter implements SequenceConverter {
                 id = line.substring(1).trim();
                 sb.setLength(0);
             } else {
-                sb.append(line.trim());
+                sb.append(line.trim().toUpperCase());
             }
         }
 

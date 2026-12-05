@@ -1,9 +1,16 @@
-package com.mycompany.geneanalyzer;
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package dataClasses;
 
+/**
+ *
+ * @author 6300410
+ */
 public class FastaWriter implements SequenceWriter {
     private static final int LINE_WIDTH = 70;
 
-    @Override
     public String write(DNASequence seq) {
         String raw = seq.getRawSequence();
         StringBuilder sb = new StringBuilder(">").append(seq.getId()).append('\n');
@@ -14,7 +21,6 @@ public class FastaWriter implements SequenceWriter {
         return sb.toString();
     }
 
-    @Override
     public String extension() {
         return "fasta";
     }

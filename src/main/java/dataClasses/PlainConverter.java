@@ -1,6 +1,14 @@
-package com.mycompany.geneanalyzer;
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package dataClasses;
 
 import java.util.List;
+/**
+ *
+ * @author 6300410
+ */
 
 public class PlainConverter implements SequenceConverter {
 

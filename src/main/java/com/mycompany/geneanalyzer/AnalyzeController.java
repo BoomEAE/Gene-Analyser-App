@@ -4,7 +4,10 @@
  */
 package com.mycompany.geneanalyzer;
 
-
+import dataClasses.DNASequence;
+import dataClasses.SequenceCollection;
+import dataClasses.SequenceReader;
+import dataClasses.SequenceWriter;
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
@@ -14,6 +17,7 @@ import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
@@ -38,15 +42,11 @@ public class AnalyzeController implements Initializable {
     private Button saveBtn;
     @FXML
     private Button clearBtn;
+    
     private SequenceCollection.Format fileFormatSelected;
     private final SequenceReader reader = new SequenceReader();
     private List<DNASequence> cleanSequence;
 
-    /**
-
-     * Initializes the controller class.
-
-     */
     @Override
     public void initialize(URL url, ResourceBundle rb){
         //Add all possible file formats to the comboBox
@@ -69,16 +69,6 @@ public class AnalyzeController implements Initializable {
     @FXML
     private void switchToResults(ActionEvent event) throws IOException{
         App.setRoot("results");
-    }
-
-    @FXML
-    private void switchToCompare(ActionEvent event) throws IOException{
-        App.setRoot("compare");
-    }
-
-    @FXML
-    private void switchToSettings(ActionEvent event) throws IOException{
-        App.setRoot("settings");
     }
     
     @FXML
@@ -104,11 +94,13 @@ public class AnalyzeController implements Initializable {
     @FXML
     private void saveSequence(ActionEvent event) {
         
+        String rawDNASeq = sequenceField.getText().toUpperCase();
+        boolean isRawDNASeqValid = (new SequenceValidator()).isValidSequence(rawDNASeq);
         try{
-            //Make sure that the user typed a sequence and selected a format
-            if(sequenceField.getText() != null && fileFormatSelected != null){
+            //Make sure that the user typed a sequence and a valid one, and selected a format
+            if(rawDNASeq != null && fileFormatSelected != null && isRawDNASeqValid){
                 //Get the raw sequence and parse it
-                cleanSequence = reader.read(sequenceField.getText());
+                cleanSequence = reader.read(rawDNASeq);
                
                 //If the user inputed a specific id then set it as that
                 if(idField.getText() != null){cleanSequence.get(0).setId(idField.getText());}
@@ -131,6 +123,14 @@ public class AnalyzeController implements Initializable {
                     String fileContent = writer.writeAll(cleanSequence);
                     Files.writeString(file.toPath(), fileContent);
                 }
+            }else{
+                
+                //Initialize alert of type ERROR
+                Alert alert = new Alert(Alert.AlertType.ERROR);
+                alert.setTitle("ERROR SAVING!!!");
+                
+                //Depending on the error, set a different message
+                alertMessages(alert, rawDNASeq, fileFormatSelected, isRawDNASeqValid);
             }
         }catch(Exception e){e.printStackTrace();}
     }
@@ -141,4 +141,19 @@ public class AnalyzeController implements Initializable {
         idField.clear();
         fileFormatSlector.setValue(null);
     }
+    
+    private void alertMessages(Alert alert, String rawDNASeq, SequenceCollection.Format fileFormatSelected, boolean isRawDNASeqValid){
+        if (rawDNASeq != null && fileFormatSelected == null && isRawDNASeqValid){
+            alert.setHeaderText("File Format not Selected");
+            alert.setContentText("You must select a file format in order to save!");
+        }else if (rawDNASeq != null && fileFormatSelected != null && !isRawDNASeqValid){
+            alert.setHeaderText("Invalid DNA Sequence");
+            alert.setContentText("Type in a valid DNA sequence! A valid DNA sequence only contains A, T, C, and G.");
+        }else{
+            alert.setHeaderText("DNA Sequence Field Empty & Format not Selected");
+            alert.setContentText("Type in a valid DNA sequence, and select a file format!");
+        }
+        alert.showAndWait();
+    }
+
 }

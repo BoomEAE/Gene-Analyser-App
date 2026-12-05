@@ -4,6 +4,8 @@
  */
 package com.mycompany.geneanalyzer;
 
+import dataClasses.DNASequence;
+
 /**
  *
  * @author Cynthia Zhang

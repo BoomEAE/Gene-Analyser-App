@@ -1,5 +1,13 @@
-package com.mycompany.geneanalyzer;
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package dataClasses;
 
+/**
+ *
+ * @author 6300410
+ */
 public class FastqWriter implements SequenceWriter {
     // ('I' = Phred 40 in Sanger encoding).
     private static final char DEFAULT_QUALITY = 'I';

@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package derick.dnasequencedataclasses;
+package dataClasses;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,7 +27,7 @@ public class GenBankConverter implements SequenceConverter {
                     .map(l -> l.split("\\s+")[1]).findFirst().orElse("unnamed");
 
             String seqPart = record.substring(record.indexOf("ORIGIN") + 6);
-            String bases = seqPart.replaceAll("[^A-Za-z]", "");  // drops numbers/spaces
+            String bases = seqPart.replaceAll("[^A-Za-z]", "").toUpperCase();  // drops numbers/spaces
 
             result.add(new DNASequence(id, bases));
         }
