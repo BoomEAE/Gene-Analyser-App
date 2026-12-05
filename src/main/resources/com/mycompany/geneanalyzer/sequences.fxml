@@ -11,9 +11,9 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #1e1e1e;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.geneanalyzer.SequencesController">
+<BorderPane id="mainBorderPane" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" stylesheets="@../../../stylesheets/Styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.geneanalyzer.SequencesController">
    <left>
-      <VBox alignment="TOP_CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" style="-fx-background-color: #002070;" BorderPane.alignment="CENTER">
+      <VBox id="sideBar" alignment="TOP_CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" stylesheets="@../../../stylesheets/Styles.css" BorderPane.alignment="CENTER">
          <children>
             <ImageView fitHeight="100.0" fitWidth="100.0" pickOnBounds="true" preserveRatio="true" scaleX="0.6" scaleY="0.6">
                <image>
@@ -25,7 +25,7 @@
             </ImageView>
             <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" spacing="5.0">
                <children>
-                  <Button alignment="TOP_LEFT" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#switchToHome" prefWidth="120.0" style="-fx-background-color: #002070;" text="Home" textFill="WHITE">
+                  <Button id="activeButtons" alignment="TOP_LEFT" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#switchToHome" prefWidth="120.0" stylesheets="@../../../stylesheets/Styles.css" text="Home">
                      <graphic>
                         <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
                            <image>
@@ -34,7 +34,7 @@
                         </ImageView>
                      </graphic>
                   </Button>
-                  <Button alignment="TOP_LEFT" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#switchToAnalyze" prefWidth="120.0" style="-fx-background-color: #002070;" text="Analyze" textFill="WHITE">
+                  <Button id="activeButtons" alignment="TOP_LEFT" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#switchToAnalyze" prefWidth="120.0" stylesheets="@../../../stylesheets/Styles.css" text="Analyze">
                      <graphic>
                         <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
                            <image>
@@ -43,7 +43,7 @@
                         </ImageView>
                      </graphic>
                   </Button>
-                  <Button alignment="TOP_LEFT" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefWidth="120.0" style="-fx-background-color: #002aff;" text="Sequences" textFill="WHITE">
+                  <Button id="disabledButton" alignment="TOP_LEFT" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefWidth="120.0" stylesheets="@../../../stylesheets/Styles.css" text="Sequences">
                      <graphic>
                         <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
                            <image>
@@ -52,7 +52,7 @@
                         </ImageView>
                      </graphic>
                   </Button>
-                  <Button alignment="TOP_LEFT" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#switchToResults" prefWidth="120.0" style="-fx-background-color: #002070;" text="Results" textFill="WHITE">
+                  <Button id="activeButtons" alignment="TOP_LEFT" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#switchToResults" prefWidth="120.0" stylesheets="@../../../stylesheets/Styles.css" text="Results">
                      <graphic>
                         <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
                            <image>
@@ -74,8 +74,8 @@
          <right>
             <VBox prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
                <children>
-                  <Button fx:id="loadBtn" mnemonicParsing="false" onAction="#loadSequenceFromFile" onMousePressed="#changeLoadBtnColor" onMouseReleased="#changeLoadBtnColorBack" style="-fx-background-color: #002070;" text="load" textFill="WHITE" />
-                  <Button fx:id="removeBtn" mnemonicParsing="false" onAction="#removeSequence" onMousePressed="#changeRemoveBtnColor" onMouseReleased="#changeRemoveBtnColorBack" style="-fx-background-color: #002070;" text="remove" textFill="WHITE" />
+                  <Button id="activeButtons" fx:id="loadBtn" mnemonicParsing="false" onAction="#loadSequenceFromFile" onMousePressed="#changeLoadBtnColor" onMouseReleased="#changeLoadBtnColorBack" stylesheets="@../../../stylesheets/Styles.css" text="load" />
+                  <Button id="activeButtons" fx:id="removeBtn" mnemonicParsing="false" onAction="#removeSequence" onMousePressed="#changeRemoveBtnColor" onMouseReleased="#changeRemoveBtnColorBack" stylesheets="@../../../stylesheets/Styles.css" text="remove" />
                </children>
             </VBox>
          </right>

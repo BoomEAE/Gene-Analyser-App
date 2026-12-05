@@ -1,0 +1,17 @@
+#mainBorderPane{
+    -fx-background-color:#1e1e1e;
+}
+
+#sideBar{
+    -fx-background-color:#002070;
+}
+
+#activeButtons{
+    -fx-text-fill:white;
+    -fx-background-color:#002070;
+}
+
+#disabledButton{
+    -fx-text-fill:white;
+    -fx-background-color:#002aff;
+}
