@@ -4,6 +4,8 @@
  */
 package com.mycompany.geneanalyzer;
 
+import dataClasses.DNASequence;
+import dataClasses.SequenceCollection;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;

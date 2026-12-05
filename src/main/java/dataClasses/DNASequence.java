@@ -2,14 +2,14 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package derick.dnasequencedataclasses;
+package dataClasses;
 
 /**
  *
  * @author 6300410
  */
 public class DNASequence {
-    private final String id;
+    private String id;
     private final String rawSequence;
 
     public DNASequence(String id, String rawSequence) {
@@ -26,6 +26,10 @@ public class DNASequence {
     public String getId() {
         return id;
     }
+    
+    public void setId(String id){
+        this.id = id;
+    }
 
     public String getRawSequence() {
         return rawSequence;
@@ -33,5 +37,10 @@ public class DNASequence {
 
     public int length() {
         return rawSequence.length();
+    }
+    
+    @Override
+    public String toString(){
+        return id + "( sequence size: " + length() + ")";
     }
 }
