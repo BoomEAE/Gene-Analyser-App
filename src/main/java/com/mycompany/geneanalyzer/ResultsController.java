@@ -83,6 +83,7 @@ public class ResultsController implements Initializable {
         pieChart.getData().clear();
         
         NucleotideComposition lastComp = null;
+        String lastId = null;
         
         for (DNASequence sequence : selected) {
             if (sequence == null || !sequenceValidator.isValidSequence(sequence.getRawSequence())) {
@@ -91,9 +92,10 @@ public class ResultsController implements Initializable {
             
             AnalysisResult result = sequenceAnalyzer.analyze(sequence);
             NucleotideComposition comp = result.getNucleotideComposition();
+            String id = sequence.getId() == null ? "No id sequence" : sequence.getId();
             
                     XYChart.Series<String, Number> series = new XYChart.Series<>();
-                    series.setName(sequence.getId() == null ? "No id sequence" : sequence.getId());
+                    series.setName(id);
                     
                     series.getData().add(new XYChart.Data<>("A Count", comp.getACount()));
                     series.getData().add(new XYChart.Data<>("T Count", comp.getTCount()));
@@ -102,6 +104,7 @@ public class ResultsController implements Initializable {
                     
                     barChart.getData().add(series);
                     lastComp = comp;
+                    lastId = id;
         }
         
         if (lastComp != null) {
@@ -111,6 +114,7 @@ public class ResultsController implements Initializable {
                     new PieChart.Data("C", lastComp.getCPercentage()),
                     new PieChart.Data("G", lastComp.getGPercentage())
             ));
+            pieChart.setTitle(lastId);
         }
     }
 }
