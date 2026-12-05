@@ -5,8 +5,10 @@ import java.util.List;
 
 public class GenBankConverter implements SequenceConverter {
 
+    @Override
     public boolean canHandle(String in) { return in.contains("LOCUS") && in.contains("ORIGIN"); }
 
+    @Override
     public List<DNASequence> parse(String in) {
         List<DNASequence> result = new ArrayList<>();
 

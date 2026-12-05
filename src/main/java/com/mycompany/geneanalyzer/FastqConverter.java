@@ -5,10 +5,12 @@ import java.util.List;
 
 public class FastqConverter implements SequenceConverter {
 
+    @Override
     public boolean canHandle(String in) {
         return in.stripLeading().startsWith("@");
     }
 
+    @Override
     public List<DNASequence> parse(String in) {
         String[] lines = in.split("\\R");
         List<DNASequence> result = new ArrayList<>();

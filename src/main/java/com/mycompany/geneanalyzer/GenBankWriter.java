@@ -4,6 +4,7 @@ public class GenBankWriter implements SequenceWriter {
     private static final int LINE_BASES = 60;
     private static final int BLOCK = 10;
 
+    @Override
     public String write(DNASequence seq) {
         String raw = seq.getRawSequence().toLowerCase();
         StringBuilder sb = new StringBuilder();
@@ -26,6 +27,7 @@ public class GenBankWriter implements SequenceWriter {
         return sb.toString();
     }
 
+    @Override
     public String extension() {
         return "gb";
     }

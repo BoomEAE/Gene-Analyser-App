@@ -14,6 +14,11 @@ public class SequenceReader {
             new PlainConverter()
     );
 
+    /**
+     * verifies if the given string of sequences can be parsed
+     * @param input
+     * @return 
+     */
     public List<DNASequence> read(String input) {
 
         for (SequenceConverter c : converters) {
@@ -23,6 +28,12 @@ public class SequenceReader {
         throw new IllegalArgumentException("Unrecognized sequence format");
     }
 
+    /**
+     * tries to read file
+     * @param path file path
+     * @return string found in file
+     * @throws IOException 
+     */
     public List<DNASequence> readFile(Path path) throws IOException {
         return read(Files.readString(path));
     }

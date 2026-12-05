@@ -10,7 +10,6 @@ import java.util.List;
 import java.util.ResourceBundle;
 import javafx.collections.FXCollections;
 import javafx.collections.ListChangeListener;
-import javafx.collections.ObservableList;
 import javafx.scene.chart.XYChart;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
