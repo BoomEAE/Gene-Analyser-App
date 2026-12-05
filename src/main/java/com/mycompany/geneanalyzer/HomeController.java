@@ -14,13 +14,10 @@ import javafx.fxml.Initializable;
 /**
  * FXML Controller class
  *
- * @author GeneAnalyzer
+ * @author ERIC -Yep-
  */
 public class HomeController implements Initializable {
 
-    /**
-     * Initializes the controller class.
-     */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
@@ -39,16 +36,6 @@ public class HomeController implements Initializable {
     @FXML
     private void switchToResults(ActionEvent event) throws IOException{
         App.setRoot("results");
-    }
-
-    @FXML
-    private void switchToCompare(ActionEvent event) throws IOException{
-        App.setRoot("compare");
-    }
-
-    @FXML
-    private void switchToSettings(ActionEvent event) throws IOException{
-        App.setRoot("settings");
     }
 
 }

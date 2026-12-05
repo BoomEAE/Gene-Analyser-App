@@ -10,6 +10,8 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.scene.control.Alert;
+import javafx.stage.FileChooser;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -17,8 +19,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
 import javafx.scene.input.MouseEvent;
-import javafx.stage.FileChooser;
-import javafx.scene.control.Alert;
+
 /**
  * FXML Controller class
  *
@@ -36,10 +37,6 @@ public class SequencesController implements Initializable {
     private Button removeBtn;
     
     private final SequenceCollection sequenceCollection = App.getGlobalSequenceCollection();
-    
-    /**
-     * Initializes the controller class.
-     */
     
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -66,16 +63,6 @@ public class SequencesController implements Initializable {
     @FXML
     private void switchToResults(ActionEvent event) throws IOException{
         App.setRoot("results");
-    }
-
-    @FXML
-    private void switchToCompare(ActionEvent event) throws IOException{
-        App.setRoot("compare");
-    }
-
-    @FXML
-    private void switchToSettings(ActionEvent event) throws IOException{
-        App.setRoot("settings");
     }
 
     @FXML
@@ -145,4 +132,5 @@ public class SequencesController implements Initializable {
     private void updateListView(){
         listView.getItems().setAll(sequenceCollection.all());
     }
+
 }

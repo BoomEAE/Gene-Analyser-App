@@ -4,7 +4,6 @@
  */
 package com.mycompany.geneanalyzer;
 
-
 import dataClasses.DNASequence;
 import dataClasses.SequenceCollection;
 import dataClasses.SequenceReader;
@@ -18,12 +17,12 @@ import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.FileChooser;
-import javafx.scene.control.Alert;
 
 /**
  * FXML Controller class
@@ -43,15 +42,11 @@ public class AnalyzeController implements Initializable {
     private Button saveBtn;
     @FXML
     private Button clearBtn;
+    
     private SequenceCollection.Format fileFormatSelected;
     private final SequenceReader reader = new SequenceReader();
     private List<DNASequence> cleanSequence;
 
-    /**
-
-     * Initializes the controller class.
-
-     */
     @Override
     public void initialize(URL url, ResourceBundle rb){
         //Add all possible file formats to the comboBox
@@ -74,16 +69,6 @@ public class AnalyzeController implements Initializable {
     @FXML
     private void switchToResults(ActionEvent event) throws IOException{
         App.setRoot("results");
-    }
-
-    @FXML
-    private void switchToCompare(ActionEvent event) throws IOException{
-        App.setRoot("compare");
-    }
-
-    @FXML
-    private void switchToSettings(ActionEvent event) throws IOException{
-        App.setRoot("settings");
     }
     
     @FXML
@@ -170,4 +155,5 @@ public class AnalyzeController implements Initializable {
         }
         alert.showAndWait();
     }
+
 }

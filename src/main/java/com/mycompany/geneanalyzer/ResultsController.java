@@ -13,20 +13,22 @@ import java.util.ResourceBundle;
 import javafx.collections.FXCollections;
 import javafx.collections.ListChangeListener;
 import javafx.scene.chart.XYChart;
+import javafx.scene.control.SelectionMode;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.chart.BarChart;
 import javafx.scene.chart.PieChart;
 import javafx.scene.control.ListView;
-import javafx.scene.control.SelectionMode;
+
 /**
  * FXML Controller class
  *
- * @author Eric
+ * @author ERIC -Yep-
  */
 public class ResultsController implements Initializable {
-    
+
+
     @FXML
     private ListView<DNASequence> listView;
     @FXML
@@ -64,12 +66,7 @@ public class ResultsController implements Initializable {
     @FXML
     private void switchToSequences(ActionEvent event) throws IOException{
         App.setRoot("sequences");
-    }
-
-    @FXML
-    private void switchToSettings(ActionEvent event) throws IOException{
-        App.setRoot("settings");
-    }    
+    } 
     
     private void updateListView(){
         //Go through the whole list, and add every single individual sequences to the combobox
