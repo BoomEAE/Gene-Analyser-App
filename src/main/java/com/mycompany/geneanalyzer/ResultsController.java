@@ -6,8 +6,10 @@ package com.mycompany.geneanalyzer;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.List;
 import java.util.ResourceBundle;
 import javafx.collections.FXCollections;
+import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import javafx.scene.chart.XYChart;
 import javafx.event.ActionEvent;
@@ -42,9 +44,9 @@ public class ResultsController implements Initializable {
         listView.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
         
         //We update the displays when the user selects something else from the combobox
-        listView.getSelectionModel().selectedItemProperty().addListener((ov, oldSequence, newSequence) -> {
-            updateDataDisplays(newSequence);
-        });
+    listView.getSelectionModel().getSelectedItems().addListener(
+        (ListChangeListener<DNASequence>) change -> updateDataDisplays(listView.getSelectionModel().getSelectedItems())
+    );
         
     }    
 
@@ -75,49 +77,42 @@ public class ResultsController implements Initializable {
         }
     }
     
-    private void updateDataDisplays(DNASequence rawSequence){
+    private void updateDataDisplays(List<DNASequence> selected){
         SequenceValidator sequenceValidator = new SequenceValidator();
-        boolean isSequenceValid = false;
+        SequenceAnalyzer sequenceAnalyzer = new SequenceAnalyzer();
         
-        //Check if the sequence is indeed valid
-        if(rawSequence != null){
-            isSequenceValid = sequenceValidator.isValidSequence(rawSequence.getRawSequence());
-        }
+        barChart.getData().clear();
+        pieChart.getData().clear();
         
-        //Set data if the sequence is a valid DNA sequence
-        if(isSequenceValid){
-            SequenceAnalyzer sequenceAnalyzer = new SequenceAnalyzer();
-            AnalysisResult analysisResult = sequenceAnalyzer.analyze(rawSequence);
-            XYChart.Series<String, Number> proteinSeries = new XYChart.Series<>();
-            NucleotideComposition comp = analysisResult.getNucleotideComposition();
-            
-            if (rawSequence.getId() == null) {
-                proteinSeries.setName("No id sequence");
-            } else {
-                proteinSeries.setName(rawSequence.getId());
+        NucleotideComposition lastComp = null;
+        
+        for (DNASequence sequence : selected) {
+            if (sequence == null || !sequenceValidator.isValidSequence(sequence.getRawSequence())) {
+                continue;
             }
             
-            proteinSeries.getData().add(new XYChart.Data<>("A Count", comp.getACount()));
+            AnalysisResult result = sequenceAnalyzer.analyze(sequence);
+            NucleotideComposition comp = result.getNucleotideComposition();
             
-            proteinSeries.getData().add(new XYChart.Data<>("T Count", comp.getTCount()));
-            
-            proteinSeries.getData().add(new XYChart.Data<>("C Count", comp.getCCount()));
-            
-            proteinSeries.getData().add(new XYChart.Data<>("G Count", comp.getGCount()));
-            
-                barChart.getData().clear();
-                barChart.getData().add(proteinSeries);
-            
-    pieChart.setData(FXCollections.observableArrayList(
-        new PieChart.Data("A", comp.getAPercentage()),
-        new PieChart.Data("T", comp.getTPercentage()),
-        new PieChart.Data("C", comp.getCPercentage()),
-        new PieChart.Data("G", comp.getGPercentage())
-    ));
-//            gcContentLbl.setText("" + analysisResult.getGcContent());
-        }else{
-
+                    XYChart.Series<String, Number> series = new XYChart.Series<>();
+                    series.setName(sequence.getId() == null ? "No id sequence" : sequence.getId());
+                    
+                    series.getData().add(new XYChart.Data<>("A Count", comp.getACount()));
+                    series.getData().add(new XYChart.Data<>("T Count", comp.getTCount()));
+                    series.getData().add(new XYChart.Data<>("C Count", comp.getCCount()));
+                    series.getData().add(new XYChart.Data<>("G Count", comp.getGCount()));
+                    
+                    barChart.getData().add(series);
+                    lastComp = comp;
+        }
+        
+        if (lastComp != null) {
+            pieChart.setData(FXCollections.observableArrayList(
+                    new PieChart.Data("A", lastComp.getAPercentage()),
+                    new PieChart.Data("T", lastComp.getTPercentage()),
+                    new PieChart.Data("C", lastComp.getCPercentage()),
+                    new PieChart.Data("G", lastComp.getGPercentage())
+            ));
         }
     }
-
 }
