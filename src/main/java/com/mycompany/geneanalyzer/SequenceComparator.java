@@ -6,13 +6,12 @@ package com.mycompany.geneanalyzer;
 import dataClasses.DNASequence;
 import java.util.Comparator;
 import java.util.List;
+
 /**
- *
+ * The sequence comparator
  * @author Cynthia Zhang
  */
 public class SequenceComparator implements Comparator <DNASequence> {
-    
-    private SequenceValidator sequenceValidator = new SequenceValidator();
     
     @Override
     public int compare(DNASequence sequence1, DNASequence sequence2) {
@@ -22,7 +21,7 @@ public class SequenceComparator implements Comparator <DNASequence> {
         return Math.abs(Double.compare(gcContent1, gcContent2));
     }
     
-     public DNASequence[] findMostSimilarSequences(List<DNASequence> sequences) { 
+    public DNASequence[] findMostSimilarSequences(List<DNASequence> sequences) { 
         if (sequences == null || sequences.size() < 2) {
             return null;
         }
@@ -51,6 +50,11 @@ public class SequenceComparator implements Comparator <DNASequence> {
         return result;
     }
     
+    /**
+     * Calculates the GC content of the DNA sequence
+     * @param sequence Takes in the DNA sequence
+     * @return The percentage of GC content contained
+     */
     private double calculateGCContent(DNASequence sequence) {
         String dna = sequence.getRawSequence().toUpperCase();
         int gcCount = 0;
@@ -68,53 +72,5 @@ public class SequenceComparator implements Comparator <DNASequence> {
         }
 
         return (double) gcCount / dna.length() * 100;
-    }
-    
-    public int getBaseADifference(DNASequence sequence1, DNASequence sequence2){
-        NucleotideComposition nucleotideComposition1 = new NucleotideComposition(sequence1);
-        NucleotideComposition nucleotideComposition2 = new NucleotideComposition(sequence2);
-        return Math.abs(nucleotideComposition1.getACount() - nucleotideComposition2.getACount());
-    }
-    
-    public int getBaseTDifference(DNASequence sequence1, DNASequence sequence2){
-        NucleotideComposition nucleotideComposition1 = new NucleotideComposition(sequence1);
-        NucleotideComposition nucleotideComposition2 = new NucleotideComposition(sequence2);
-        return Math.abs(nucleotideComposition1.getTCount() - nucleotideComposition2.getTCount());
-    }
-    
-    public int getBaseCDifference(DNASequence sequence1, DNASequence sequence2){
-        NucleotideComposition nucleotideComposition1 = new NucleotideComposition(sequence1);
-        NucleotideComposition nucleotideComposition2 = new NucleotideComposition(sequence2);
-        return Math.abs(nucleotideComposition1.getCCount() - nucleotideComposition2.getCCount());
-    }
-    
-    public int getBaseGDifference(DNASequence sequence1, DNASequence sequence2){
-        NucleotideComposition nucleotideComposition1 = new NucleotideComposition(sequence1);
-        NucleotideComposition nucleotideComposition2 = new NucleotideComposition(sequence2);
-        return Math.abs(nucleotideComposition1.getGCount() - nucleotideComposition2.getGCount());
-    }
-    
-    public double getPercentageADifference(DNASequence sequence1, DNASequence sequence2){
-        NucleotideComposition nucleotideComposition1 = new NucleotideComposition(sequence1);
-        NucleotideComposition nucleotideComposition2 = new NucleotideComposition(sequence2);
-        return Math.abs(nucleotideComposition1.getAPercentage() - nucleotideComposition2.getAPercentage());
-    }
-    
-    public double getPercentageTDifference(DNASequence sequence1, DNASequence sequence2){
-        NucleotideComposition nucleotideComposition1 = new NucleotideComposition(sequence1);
-        NucleotideComposition nucleotideComposition2 = new NucleotideComposition(sequence2);
-        return Math.abs(nucleotideComposition1.getTPercentage() - nucleotideComposition2.getTPercentage());
-    }
-    
-    public double getPercentageCDifference(DNASequence sequence1, DNASequence sequence2){
-        NucleotideComposition nucleotideComposition1 = new NucleotideComposition(sequence1);
-        NucleotideComposition nucleotideComposition2 = new NucleotideComposition(sequence2);
-        return Math.abs(nucleotideComposition1.getCPercentage() - nucleotideComposition2.getCPercentage());
-    }
-    
-    public double getPercentageGDifference(DNASequence sequence1, DNASequence sequence2){
-        NucleotideComposition nucleotideComposition1 = new NucleotideComposition(sequence1);
-        NucleotideComposition nucleotideComposition2 = new NucleotideComposition(sequence2);
-        return Math.abs(nucleotideComposition1.getGPercentage() - nucleotideComposition2.getGPercentage());
     }
 }

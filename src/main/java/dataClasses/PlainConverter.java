@@ -5,11 +5,11 @@
 package dataClasses;
 
 import java.util.List;
-/**
- *
- * @author 6300410
- */
 
+/**
+ * The .txt converter
+ * @author Derick
+ */
 public class PlainConverter implements SequenceConverter {
 
     @Override

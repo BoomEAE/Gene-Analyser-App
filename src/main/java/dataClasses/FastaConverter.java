@@ -6,9 +6,10 @@ package dataClasses;
 
 import java.util.ArrayList;
 import java.util.List;
+
 /**
- *
- * @author 6300410
+ * The .fasta converter
+ * @author Derick
  */
 public class FastaConverter implements SequenceConverter {
 

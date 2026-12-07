@@ -5,8 +5,8 @@
 package dataClasses;
 
 /**
- *
- * @author 6300410
+ * The .gb writer
+ * @author Derick
  */
 public class GenBankWriter implements SequenceWriter {
     private static final int LINE_BASES = 60;

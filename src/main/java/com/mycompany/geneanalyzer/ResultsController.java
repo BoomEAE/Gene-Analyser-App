@@ -24,7 +24,7 @@ import javafx.scene.control.ListView;
 /**
  * FXML Controller class
  *
- * @author ERIC -Yep-
+ * @author Eric
  */
 public class ResultsController implements Initializable {
 
@@ -54,27 +54,42 @@ public class ResultsController implements Initializable {
     }    
 
     @FXML
+    /**
+     * Switch to the results scene
+     */
     private void switchToHome(ActionEvent event) throws IOException{
         App.setRoot("home");
     }
 
     @FXML
+    /**
+     * Switch to the analyze scene
+     */
     private void switchToAnalyze(ActionEvent event) throws IOException{
         App.setRoot("analyze");
     }
 
     @FXML
+    /**
+     * Switch to the sequences scene
+     */
     private void switchToSequences(ActionEvent event) throws IOException{
         App.setRoot("sequences");
     } 
     
+    /**
+     * Go through the whole list of sequences, and add every single one of 'hem to the combobox
+     */
     private void updateListView(){
-        //Go through the whole list, and add every single individual sequences to the combobox
         for(DNASequence sequence : sequenceCollection.all()){
             listView.getItems().add(sequence);
         }
     }
     
+    /**
+     * Update the bar chart and the pie chart
+     * @param selected The selected DNA sequence/s that the user wishes to see the results of 
+     */
     private void updateDataDisplays(List<DNASequence> selected){
         SequenceValidator sequenceValidator = new SequenceValidator();
         SequenceAnalyzer sequenceAnalyzer = new SequenceAnalyzer();

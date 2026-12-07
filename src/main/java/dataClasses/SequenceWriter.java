@@ -6,11 +6,11 @@ package dataClasses;
 
 import java.util.Collection;
 import java.util.stream.Collectors;
-/**
- *
- * @author 6300410
- */
 
+/**
+ * General sequence writer
+ * @author Derick
+ */
 public interface SequenceWriter {
     /** Text for one record, always ending in a newline.
      * @param seq

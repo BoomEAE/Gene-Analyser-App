@@ -7,10 +7,9 @@ package dataClasses;
 import java.util.List;
 
 /**
- *
- * @author 6300410
+ * General sequence converter
+ * @author Derick
  */
-
 public interface SequenceConverter {
     boolean canHandle(String input);
     List<DNASequence> parse(String input);

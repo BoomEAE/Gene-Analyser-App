@@ -8,11 +8,11 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
-/**
- *
- * @author 6300410
- */
 
+/**
+ * The collection of all sequences
+ * @author Derick
+ */
 public class SequenceCollection implements Iterable<DNASequence> {
     private final Map<String, DNASequence> sequences = new LinkedHashMap<>();
     private final SequenceReader reader = new SequenceReader();

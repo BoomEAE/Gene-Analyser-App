@@ -5,13 +5,18 @@
 package dataClasses;
 
 /**
- *
- * @author 6300410
+ * The DNA sequence
+ * @author Derick
  */
 public class DNASequence {
     private String id;
     private final String rawSequence;
 
+    /**
+     * Constructor for DNASequence
+     * @param id The sequences unique identifier
+     * @param rawSequence The raw sequence that the user inputs
+     */
     public DNASequence(String id, String rawSequence) {
         String cleaned = rawSequence.replaceAll("\\s+", "");
 
@@ -23,23 +28,42 @@ public class DNASequence {
         this.rawSequence = cleaned;
     }
 
+    /**
+     * Getter to get the sequence's id
+     * @return Get the id
+     */
     public String getId() {
         return id;
     }
     
+    /**
+     * Setter to set the sequence's id
+     * @param id Set the id
+     */
     public void setId(String id){
         this.id = id;
     }
 
+    /**
+     * Getter to get the raw sequence
+     * @return The raw sequence
+     */
     public String getRawSequence() {
         return rawSequence;
     }
 
+    /**
+     * Get the sequence's length
+     * @return Get the length of the raw sequence
+     */
     public int length() {
         return rawSequence.length();
     }
     
     @Override
+    /**
+     * Get the id + the sequence size as a string
+     */
     public String toString(){
         return id + "( sequence size: " + length() + ")";
     }

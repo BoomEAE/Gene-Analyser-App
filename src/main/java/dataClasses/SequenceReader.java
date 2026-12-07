@@ -5,8 +5,8 @@
 package dataClasses;
 
 /**
- *
- * @author 6300410
+ * The file sequence reader
+ * @author Derick
  */
 import java.io.IOException;
 import java.nio.file.Files;
@@ -22,6 +22,11 @@ public class SequenceReader {
             new PlainConverter()
     );
 
+    /**
+     * Read the file
+     * @param input Get the String input
+     * @return Parsed input
+     */
     public List<DNASequence> read(String input) {
 
         for (SequenceConverter c : converters) {
@@ -31,6 +36,12 @@ public class SequenceReader {
         throw new IllegalArgumentException("Unrecognized sequence format");
     }
 
+    /**
+     * Read the file
+     * @param path Takes in the file path
+     * @return The Lust of DNA sequence
+     * @throws IOException 
+     */
     public List<DNASequence> readFile(Path path) throws IOException {
         return read(Files.readString(path));
     }

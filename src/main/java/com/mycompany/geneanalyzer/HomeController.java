@@ -14,7 +14,7 @@ import javafx.fxml.Initializable;
 /**
  * FXML Controller class
  *
- * @author ERIC -Yep-
+ * @author Eric
  */
 public class HomeController implements Initializable {
 
@@ -24,16 +24,25 @@ public class HomeController implements Initializable {
     }    
     
     @FXML
+    /**
+     * Switch to the analyze scene
+     */
     private void switchToAnalyze(ActionEvent event) throws IOException{
         App.setRoot("analyze");
     }
 
     @FXML
+    /**
+     * Switch to the sequences scene
+     */
     private void switchToSequences(ActionEvent event) throws IOException{
         App.setRoot("sequences");
     }
 
     @FXML
+    /**
+     * Switch to the results scene
+     */
     private void switchToResults(ActionEvent event) throws IOException{
         App.setRoot("results");
     }

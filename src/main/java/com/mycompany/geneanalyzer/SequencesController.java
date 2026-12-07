@@ -23,7 +23,7 @@ import javafx.scene.input.MouseEvent;
 /**
  * FXML Controller class
  *
- * @author ERIC -Yep-
+ * @author Eric
  */
 public class SequencesController implements Initializable {
 
@@ -51,47 +51,73 @@ public class SequencesController implements Initializable {
     }
 
     @FXML
+    /**
+     * Switch to the home scene
+     */
     private void switchToHome(ActionEvent event) throws IOException{
         App.setRoot("home");
     }
     
     @FXML
+    /**
+     * Switch to the home scene
+     */
     private void switchToAnalyze(ActionEvent event) throws IOException{
         App.setRoot("analyze");
     }
     
     @FXML
+    /**
+     * Switch to the home scene
+     */
     private void switchToResults(ActionEvent event) throws IOException{
         App.setRoot("results");
     }
 
     @FXML
+    /**
+     * Change the load button's style
+     */
     private void changeLoadBtnColor(MouseEvent event) {
         loadBtn.setStyle("-fx-background-color: #002aff");
     }
 
     @FXML
+    /**
+     * Change back the load button's style
+     */
     private void changeLoadBtnColorBack(MouseEvent event) {
         loadBtn.setStyle("-fx-background-color: #002070");
     }
     
 
     @FXML
+    /**
+     * Change the remove button's style
+     */
     private void changeRemoveBtnColor(MouseEvent event) {
         removeBtn.setStyle("-fx-background-color: #002aff");
     }
 
     @FXML
+    /**
+     * Change back the remove button's style
+     */
     private void changeRemoveBtnColorBack(MouseEvent event) {
         removeBtn.setStyle("-fx-background-color: #002070");
     }
 
     @FXML
+    /**
+     * Load the sequence from a selected file on the computer
+     */
     private void loadSequenceFromFile(ActionEvent event) {
         
-        //FileChooser setup so that the user can select a file conating a DNA sequence
+        //FileChooser setup so that the user can select a file containing a DNA sequence
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Load DNA File");
+        
+        //All the accepted DNA sequence file formats
         fileChooser.getExtensionFilters().addAll(
                 new FileChooser.ExtensionFilter("Every supported formats", "*.txt", "*.rna", "*.fasta", "*.fastq", "*.gb"),
                 new FileChooser.ExtensionFilter("File(*.txt)", "*.txt"),
@@ -121,6 +147,9 @@ public class SequencesController implements Initializable {
     }
 
     @FXML
+    /**
+     * Remove the selected sequence from the listview
+     */
     private void removeSequence(ActionEvent event) {
         DNASequence selectedSequence = listView.getSelectionModel().getSelectedItem();
         if(selectedSequence != null){
@@ -129,6 +158,9 @@ public class SequencesController implements Initializable {
         }
     }
 
+    /**
+     * Update the internal sequence collection
+     */
     private void updateListView(){
         listView.getItems().setAll(sequenceCollection.all());
     }

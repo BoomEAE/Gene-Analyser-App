@@ -7,7 +7,7 @@ package com.mycompany.geneanalyzer;
 import dataClasses.DNASequence;
 
 /**
- *
+ * The nucleotide composition
  * @author Cynthia Zhang
  */
 public class NucleotideComposition {
@@ -15,12 +15,15 @@ public class NucleotideComposition {
     private int tCount;
     private int cCount;
     private int gCount;
-
     private double aPercentage;
     private double tPercentage;
     private double cPercentage;
     private double gPercentage;
     
+    /**
+     * Constructor that calculates the nucleotide composition of a sequence
+     * @param sequence Takes the parsed DNA sequence
+     */
     public NucleotideComposition(DNASequence sequence) {
         String dna = sequence.getRawSequence().toUpperCase();
 
@@ -53,34 +56,66 @@ public class NucleotideComposition {
         }
     }
     
+    /**
+     * Getter to get the adenine count
+     * @return The amount of adenine in the DNA sequence
+     */
     public int getACount() {
         return aCount;
     }
 
+    /**
+     * Getter to get the thymine count
+     * @return The amount of thymine in the DNA sequence
+     */
     public int getTCount() {
         return tCount;
     }
 
+    /**
+     * Getter to get the cytosine count
+     * @return The amount of cytosine in the DNA sequence
+     */
     public int getCCount() {
         return cCount;
     }
 
+    /**
+     * Getter to get the guanine count
+     * @return The amount of guanine in the DNA sequence
+     */
     public int getGCount() {
         return gCount;
     }
 
+    /**
+     * Getter to get the adenine percentage
+     * @return The percentage of adenine that's contained in the DNA sequence
+     */
     public double getAPercentage() {
         return aPercentage;
     }
 
+    /**
+     * Getter to get the thymine percentage
+     * @return The percentage of thymine that's contained in the DNA sequence
+     */
     public double getTPercentage() {
         return tPercentage;
     }
 
+    /**
+     * Getter to get the cytosine percentage
+     * @return The percentage of cytosine that's contained in the DNA sequence
+     */
     public double getCPercentage() {
         return cPercentage;
     }
 
+    /**
+     * Getter to get the guanine percentage
+     * @return The percentage of guanine that's contained in the DNA sequence
+     */
     public double getGPercentage() {
         return gPercentage;
     }

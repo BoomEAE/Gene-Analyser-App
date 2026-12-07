@@ -5,8 +5,8 @@
 package dataClasses;
 
 /**
- *
- * @author 6300410
+ * The .rna writer
+ * @author Derick
  */
 public class RnaWriter implements SequenceWriter {
 
