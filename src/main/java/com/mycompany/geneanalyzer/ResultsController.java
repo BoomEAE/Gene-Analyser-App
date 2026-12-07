@@ -94,12 +94,12 @@ public class ResultsController implements Initializable {
         SequenceValidator sequenceValidator = new SequenceValidator();
         SequenceAnalyzer sequenceAnalyzer = new SequenceAnalyzer();
         
+        barChart.getData().clear();
         pieChart.getData().clear();
         
         NucleotideComposition lastComp = null;
         String lastId = null;
         
-        outerLoop:
         for (DNASequence sequence : selected) {
             if (sequence == null || !sequenceValidator.isValidSequence(sequence.getRawSequence())) {
                 continue;
@@ -109,25 +109,18 @@ public class ResultsController implements Initializable {
             NucleotideComposition comp = result.getNucleotideComposition();
             String id = sequence.getId() == null ? "No id sequence" : sequence.getId();
             
-                    XYChart.Series<String, Number> series = new XYChart.Series<>();
-                    series.setName(id);
-                    
-                    series.getData().add(new XYChart.Data<>("A Count", comp.getACount()));
-                    series.getData().add(new XYChart.Data<>("T Count", comp.getTCount()));
-                    series.getData().add(new XYChart.Data<>("C Count", comp.getCCount()));
-                    series.getData().add(new XYChart.Data<>("G Count", comp.getGCount()));
-                    
-                    
-                    for (int i = 0; i<barChart.getData().size(); i++) {
-                        if (barChart.getData().get(i).getName().equals(series.getName())) {
-                            barChart.getData().remove(i);
-                            continue outerLoop;
-                        }
-                    }
-                    
-                    barChart.getData().add(series);
-                    lastComp = comp;
-                    lastId = id;
+            XYChart.Series<String, Number> series = new XYChart.Series<>();
+            series.setName(id);
+            
+            series.getData().add(new XYChart.Data<>("A Count", comp.getACount()));
+            series.getData().add(new XYChart.Data<>("T Count", comp.getTCount()));
+            series.getData().add(new XYChart.Data<>("C Count", comp.getCCount()));
+            series.getData().add(new XYChart.Data<>("G Count", comp.getGCount()));
+            
+            barChart.getData().add(series);
+            
+            lastComp = comp;
+            lastId = id;
         }
         
         if (lastComp != null) {
