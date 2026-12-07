@@ -75,7 +75,7 @@
                   <Font size="20.0" />
                </font>
             </Label>
-            <TextField fx:id="sequenceField">
+            <TextField fx:id="sequenceField" maxWidth="-Infinity" prefWidth="300.0">
                <VBox.margin>
                   <Insets left="60.0" right="60.0" />
                </VBox.margin>
@@ -85,7 +85,7 @@
                   <Font size="20.0" />
                </font>
             </Label>
-            <TextField fx:id="idField" layoutX="70.0" layoutY="163.0">
+            <TextField fx:id="idField" layoutX="70.0" layoutY="163.0" maxWidth="-Infinity" prefWidth="300.0">
                <VBox.margin>
                   <Insets left="60.0" right="60.0" />
                </VBox.margin>

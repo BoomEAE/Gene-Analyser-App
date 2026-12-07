@@ -19,8 +19,8 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.chart.BarChart;
 import javafx.scene.chart.PieChart;
+import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
-
 /**
  * FXML Controller class
  *
@@ -35,11 +35,20 @@ public class ResultsController implements Initializable {
     private BarChart<String, Number> barChart;
     @FXML
     private PieChart pieChart;
+    @FXML
+    private Label lbl;
     
     private final SequenceCollection sequenceCollection = App.getGlobalSequenceCollection();
-
+    
+    /**
+     * Initializes the controller class.
+     */
+    
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        
+        //Default lbl state
+        lbl.setText("Most similar sequences: N/A");
         
         //Add the items to the combobox
         updateListView();
@@ -47,9 +56,9 @@ public class ResultsController implements Initializable {
         listView.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
         
         //We update the displays when the user selects something else from the combobox
-    listView.getSelectionModel().getSelectedItems().addListener(
+        listView.getSelectionModel().getSelectedItems().addListener(
         (ListChangeListener<DNASequence>) change -> updateDataDisplays(listView.getSelectionModel().getSelectedItems())
-    );
+        );
         
     }    
 
@@ -100,6 +109,7 @@ public class ResultsController implements Initializable {
         NucleotideComposition lastComp = null;
         String lastId = null;
         
+        //Display sequences in the bar chart and pie chart
         for (DNASequence sequence : selected) {
             if (sequence == null || !sequenceValidator.isValidSequence(sequence.getRawSequence())) {
                 continue;
@@ -132,5 +142,15 @@ public class ResultsController implements Initializable {
             ));
             pieChart.setTitle(lastId);
         }
+        
+        //Find the two similar sequences
+        DNASequence[] mostSimilar = (new SequenceComparator()).findMostSimilarSequences(selected);
+        if(mostSimilar == null || mostSimilar.length < 2){
+            lbl.setText("Most similar sequences: N/A");
+        }else{
+            lbl.setText("Most similar sequences: " + mostSimilar[0].getId() + " & " + mostSimilar[1].getId());
+        }
     }
+    
+    
 }
