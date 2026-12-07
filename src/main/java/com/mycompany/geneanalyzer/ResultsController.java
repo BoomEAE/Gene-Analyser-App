@@ -79,7 +79,6 @@ public class ResultsController implements Initializable {
         SequenceValidator sequenceValidator = new SequenceValidator();
         SequenceAnalyzer sequenceAnalyzer = new SequenceAnalyzer();
         
-        barChart.getData().clear();
         pieChart.getData().clear();
         
         NucleotideComposition lastComp = null;
@@ -101,6 +100,13 @@ public class ResultsController implements Initializable {
                     series.getData().add(new XYChart.Data<>("T Count", comp.getTCount()));
                     series.getData().add(new XYChart.Data<>("C Count", comp.getCCount()));
                     series.getData().add(new XYChart.Data<>("G Count", comp.getGCount()));
+                    
+                    
+                    for (int i = 0; i<barChart.getData().size(); i++) {
+                        if (barChart.getData().get(i).getName().equals(series.getName())) {
+                            barChart.getData().remove(i);
+                        }
+                    }
                     
                     barChart.getData().add(series);
                     lastComp = comp;
