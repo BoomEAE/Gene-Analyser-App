@@ -84,6 +84,7 @@ public class ResultsController implements Initializable {
         NucleotideComposition lastComp = null;
         String lastId = null;
         
+        outerLoop:
         for (DNASequence sequence : selected) {
             if (sequence == null || !sequenceValidator.isValidSequence(sequence.getRawSequence())) {
                 continue;
@@ -105,6 +106,7 @@ public class ResultsController implements Initializable {
                     for (int i = 0; i<barChart.getData().size(); i++) {
                         if (barChart.getData().get(i).getName().equals(series.getName())) {
                             barChart.getData().remove(i);
+                            continue outerLoop;
                         }
                     }
                     
