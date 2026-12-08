@@ -5,8 +5,8 @@
 package dataClasses;
 
 /**
- *
- * @author 6300410
+ * The .fastaq writer
+ * @author Derick
  */
 public class FastqWriter implements SequenceWriter {
     // ('I' = Phred 40 in Sanger encoding).

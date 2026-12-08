@@ -5,8 +5,8 @@
 package dataClasses;
 
 /**
- *
- * @author 6300410
+ * The .txt writer
+ * @author Derick
  */
 public class PlainWriter implements SequenceWriter {
 

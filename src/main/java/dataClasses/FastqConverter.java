@@ -5,8 +5,8 @@
 package dataClasses;
 
 /**
- *
- * @author 6300410
+ * The .fastaq converter
+ * @author Derick
  */
 import java.util.ArrayList;
 import java.util.List;

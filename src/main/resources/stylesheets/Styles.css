@@ -15,3 +15,11 @@
     -fx-text-fill:white;
     -fx-background-color:#002aff;
 }
+
+.axis-label{
+    -fx-text-fill:white;
+}
+
+.chart-title{
+    -fx-text-fill:white;
+}

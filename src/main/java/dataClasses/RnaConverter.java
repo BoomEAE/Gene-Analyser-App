@@ -5,11 +5,11 @@
 package dataClasses;
 
 import java.util.List;
-/**
- *
- * @author 6300410
- */
 
+/**
+ * The .rna converter
+ * @author Derick
+ */
 public class RnaConverter implements SequenceConverter {
 
     @Override

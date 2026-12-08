@@ -6,11 +6,11 @@ package dataClasses;
 
 import java.util.ArrayList;
 import java.util.List;
-/**
- *
- * @author 6300410
- */
 
+/**
+ * The .gb converter
+ * @author Derick
+ */
 public class GenBankConverter implements SequenceConverter {
 
     @Override

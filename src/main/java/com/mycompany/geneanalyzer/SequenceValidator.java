@@ -5,11 +5,16 @@
 package com.mycompany.geneanalyzer;
 
 /**
- *
+ *The sequence validator
  * @author Cynthia Zhang
  */
 public class SequenceValidator {
     
+    /**
+     * Checks if the DNA sequence is valid
+     * @param sequence Takes in the sequence as a String
+     * @return true if it is valid, or false otherwise
+     */
     public boolean isValidSequence(String sequence) {
         if (sequence == null || sequence.length() == 0) {
             return false;

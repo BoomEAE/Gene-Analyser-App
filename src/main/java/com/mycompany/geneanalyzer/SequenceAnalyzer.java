@@ -7,11 +7,16 @@ package com.mycompany.geneanalyzer;
 import dataClasses.DNASequence;
 
 /**
- *
+ * The sequence analyzer
  * @author Cynthia Zhang
  */
 public class SequenceAnalyzer {
     
+    /**
+     * Analyzes the DNA sequence's results
+     * @param sequence Takes the DNA sequence
+     * @return The analysis results of the DNA sequence
+     */
     public AnalysisResult analyze(DNASequence sequence) {
 
         NucleotideComposition composition = new NucleotideComposition(sequence);

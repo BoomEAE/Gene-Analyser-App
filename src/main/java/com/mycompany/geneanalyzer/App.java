@@ -28,10 +28,21 @@ public class App extends Application {
         stage.show();
     }
 
+    /**
+     * Set the scene's root
+     * @param fxml The fxml file name without the .fxml at the end (the targeted file)
+     * @throws IOException 
+     */
     static void setRoot(String fxml) throws IOException {
         scene.setRoot(loadFXML(fxml));
     }
 
+    /**
+     * Load the targeted FXML file
+     * @param fxml The fxml file name without the .fxml at the end (the targeted file)
+     * @return The loaded file itself
+     * @throws IOException 
+     */
     private static Parent loadFXML(String fxml) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource(fxml + ".fxml"));
         return fxmlLoader.load();
@@ -41,6 +52,10 @@ public class App extends Application {
         launch();
     }
     
+    /**
+     * Get the sequence collection that is used throughout the instance's duration
+     * @return The sequence collection used in every scene, in the same instance of the program (global)
+     */
     public static SequenceCollection getGlobalSequenceCollection(){
         return globalSequenceCollection;
     }

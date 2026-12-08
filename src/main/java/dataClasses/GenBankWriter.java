@@ -5,11 +5,15 @@
 package dataClasses;
 
 /**
- *
- * @author 6300410
+ * The .gb writer
+ * @author Derick
  */
 public class GenBankWriter implements SequenceWriter {
+    
+    /** Maximum number of nucleotide bases per line in the GenBank ORIGIN section */
     private static final int LINE_BASES = 60;
+    
+    /** Number of bases grouped per space-separated block on each line */
     private static final int BLOCK = 10;
 
     @Override

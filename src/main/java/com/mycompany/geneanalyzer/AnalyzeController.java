@@ -27,7 +27,7 @@ import javafx.stage.FileChooser;
 /**
  * FXML Controller class
  *
- * @author ERIC -Yep-
+ * @author Eric
  */
 public class AnalyzeController implements Initializable {
 
@@ -57,41 +57,65 @@ public class AnalyzeController implements Initializable {
     }
 
     @FXML
+    /**
+     * Switch to the home scene
+     */
     private void switchToHome(ActionEvent event) throws IOException{
         App.setRoot("home");
     }
 
     @FXML
+    /**
+     * Switch to the sequences scene
+     */
     private void switchToSequences(ActionEvent event) throws IOException{
         App.setRoot("sequences");
     }
     
     @FXML
+    /**
+     * Switch to the results scene
+     */
     private void switchToResults(ActionEvent event) throws IOException{
         App.setRoot("results");
     }
     
     @FXML
+    /**
+     * Change back the save button's style
+     */
     private void changeSaveBtnColorBack(MouseEvent event) {
         saveBtn.setStyle("-fx-background-color: #002070");
     }
 
     @FXML
+    /**
+     * Change the save button's style
+     */
     private void changeSaveBtnColor(MouseEvent event) {
         saveBtn.setStyle("-fx-background-color: #002aff");
     }
     
     @FXML
+    /**
+     * Change back the clear button's style
+     */
     private void changeClearBtnColorBack(MouseEvent event) {
         clearBtn.setStyle("-fx-background-color: #002070");
     }
 
     @FXML
+    /**
+     * Change the clear button's style
+     */
     private void changeClearBtnColor(MouseEvent event) {
         clearBtn.setStyle("-fx-background-color: #002aff");
     }
     
     @FXML
+    /**
+     * Save the sequence with the specified file format onto the user's computer
+     */
     private void saveSequence(ActionEvent event) {
         
         String rawDNASeq = sequenceField.getText().toUpperCase();
@@ -136,12 +160,22 @@ public class AnalyzeController implements Initializable {
     }
     
     @FXML
-    private void clearField(ActionEvent event){
+    /**
+     * To clear the sequence field, id field, and the file format selected with the combobox
+     */
+    public void clearField(ActionEvent event){
         sequenceField.clear();
         idField.clear();
         fileFormatSlector.setValue(null);
     }
     
+    /**
+     * Displays different alerts depending on the error produced by the user
+     * @param alert Takes in the alert node
+     * @param rawDNASeq Takes in the raw DNA sequence typed by the user
+     * @param fileFormatSelected Takes in the selected file formats
+     * @param isRawDNASeqValid Takes in the boolean with which says if the sequence typed is valid or not
+     */
     private void alertMessages(Alert alert, String rawDNASeq, SequenceCollection.Format fileFormatSelected, boolean isRawDNASeqValid){
         if (rawDNASeq != null && fileFormatSelected == null && isRawDNASeqValid){
             alert.setHeaderText("File Format not Selected");
