@@ -150,7 +150,7 @@ public class SequencesController implements Initializable {
     /**
      * Remove the selected sequence from the listview
      */
-    private void removeSequence(ActionEvent event) {
+    public void removeSequence(ActionEvent event) {
         DNASequence selectedSequence = listView.getSelectionModel().getSelectedItem();
         if(selectedSequence != null){
             sequenceCollection.remove(selectedSequence.getId());

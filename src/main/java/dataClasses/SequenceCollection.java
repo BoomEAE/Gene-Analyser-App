@@ -14,7 +14,11 @@ import java.util.*;
  * @author Derick
  */
 public class SequenceCollection implements Iterable<DNASequence> {
+    
+    /** Ordered map storing sequences keyed by their unique ID */
     private final Map<String, DNASequence> sequences = new LinkedHashMap<>();
+    
+    /** Reader used to parse raw or file sequence input into DNASequence objects */
     private final SequenceReader reader = new SequenceReader();
 
     public void add(DNASequence seq) {
@@ -28,8 +32,9 @@ public class SequenceCollection implements Iterable<DNASequence> {
     }
 
     /** Parse any supported input (plain, FASTA, FASTQ, GenBank, RNA) and store the results.
-     * @param input
-     * @return  */
+     * @param input Raw sequence text to parse
+     * @return List of parsed sequences that were added
+     */
     public List<DNASequence> load(String input) {
         List<DNASequence> parsed = reader.read(input);
         addAll(parsed);
@@ -61,6 +66,9 @@ public class SequenceCollection implements Iterable<DNASequence> {
         return all().iterator();
     }
 
+    /**
+     * Supported output formats for writing sequences
+     */
     public enum Format {
         PLAIN(new PlainWriter()),
         RNA(new RnaWriter()),
@@ -68,22 +76,33 @@ public class SequenceCollection implements Iterable<DNASequence> {
         FASTQ(new FastqWriter()),
         GENBANK(new GenBankWriter());
 
+        /**
+         * Writer implementation associated with this format
+         */
         private final SequenceWriter writer;
+       
         Format(SequenceWriter writer) { this.writer = writer; }
+        
+        /**
+         * Get the {@link SequenceWriter} for this format
+         * @return The sequence writer instance
+         */
         public SequenceWriter writer() { return writer; }
     }
 
     /** Write every stored sequence in the given format.
-     * @param format
-     * @return  */
+     * @param format Target output format
+     * @return Formatted string containing all stored sequences
+     */
     public String write(Format format) {
         return format.writer().writeAll(all());
     }
 
     /** Write a single stored sequence in the given format.
-     * @param id
-     * @param format
-     * @return  */
+     * @param id Id of the sequence to write
+     * @param format Target output format
+     * @return Formatted string for the matching sequence
+     */
     public String write(String id, Format format) {
         DNASequence seq = sequences.get(id);
         if (seq == null) throw new NoSuchElementException("No sequence with id " + id);

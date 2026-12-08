@@ -9,7 +9,11 @@ package dataClasses;
  * @author Derick
  */
 public class DNASequence {
+    
+    /** Unique identifier for the DNA sequence */
     private String id;
+    
+    /** Cleaned DNA nucleotide sequence containing only valid characters */
     private final String rawSequence;
 
     /**

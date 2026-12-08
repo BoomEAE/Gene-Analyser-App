@@ -21,6 +21,11 @@ public class SequenceComparator implements Comparator <DNASequence> {
         return Math.abs(Double.compare(gcContent1, gcContent2));
     }
     
+    /**
+     * 
+     * @param sequences Takes in a list of sequences to compare
+     * @return A list of length 2 of the most similar sequences within the list
+     */
     public DNASequence[] findMostSimilarSequences(List<DNASequence> sequences) { 
         if (sequences == null || sequences.size() < 2) {
             return null;

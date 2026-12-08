@@ -9,8 +9,11 @@ package dataClasses;
  * @author Derick
  */
 public class FastaWriter implements SequenceWriter {
+    
+    /** Maximum number of sequence characters per line in FASTA output */
     private static final int LINE_WIDTH = 70;
     
+    @Override
     public String write(DNASequence seq) {
         String raw = seq.getRawSequence();
         StringBuilder sb = new StringBuilder(">").append(seq.getId()).append('\n');
@@ -21,6 +24,7 @@ public class FastaWriter implements SequenceWriter {
         return sb.toString();
     }
     
+    @Override
     public String extension() {
         return "fasta";
     }

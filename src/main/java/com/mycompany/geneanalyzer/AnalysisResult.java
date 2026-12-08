@@ -8,9 +8,12 @@ package com.mycompany.geneanalyzer;
  * Analyze, and get the results
  * @author Cynthia
  */
-public class AnalysisResult {    
+public class AnalysisResult {   
+    /** Identifier for the analyzed sequence */
     private String sequenceId;
+    /** Nucleotide counts and percentages for the sequence */
     private NucleotideComposition nucleotideComposition;
+    /** GC content percentage of the sequence */
     private double gcContent;
     
     /**

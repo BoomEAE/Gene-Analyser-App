@@ -14,6 +14,8 @@ import java.nio.file.Path;
 import java.util.List;
 
 public class SequenceReader {
+    
+    /** Registered sequence converters checked in order to parse input formats */
     private final List<SequenceConverter> converters = List.of(
             new FastaConverter(),
             new FastqConverter(),
@@ -23,7 +25,7 @@ public class SequenceReader {
     );
 
     /**
-     * Read the file
+     * Read the sequence input string using the first matching converter
      * @param input Get the String input
      * @return Parsed input
      */
@@ -37,10 +39,10 @@ public class SequenceReader {
     }
 
     /**
-     * Read the file
+     * Read the file and parse its contents into DNA sequences
      * @param path Takes in the file path
-     * @return The Lust of DNA sequence
-     * @throws IOException 
+     * @return The list of DNA sequence
+     * @throws IOException if an I/O error occurs while reading the file
      */
     public List<DNASequence> readFile(Path path) throws IOException {
         return read(Files.readString(path));

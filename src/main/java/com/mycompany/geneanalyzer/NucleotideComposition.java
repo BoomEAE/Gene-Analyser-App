@@ -11,13 +11,29 @@ import dataClasses.DNASequence;
  * @author Cynthia Zhang
  */
 public class NucleotideComposition {
+    
+    /** Count of adenine nucleotides in the sequence. */
     private int aCount;
+    
+    /** Count of thymine nucleotides in the sequence. */
     private int tCount;
+    
+    /** Count of cytosine nucleotides in the sequence. */
     private int cCount;
+    
+    /** Count of guanine nucleotides in the sequence. */
     private int gCount;
+    
+    /** Percentage of adenine in the sequence. */
     private double aPercentage;
+    
+    /** Percentage of thymine in the sequence. */
     private double tPercentage;
+    
+    /** Percentage of cytosine in the sequence. */
     private double cPercentage;
+    
+    /** Percentage of guanine in the sequence. */
     private double gPercentage;
     
     /**

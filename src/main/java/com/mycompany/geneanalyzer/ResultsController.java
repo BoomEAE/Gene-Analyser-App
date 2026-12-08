@@ -99,7 +99,7 @@ public class ResultsController implements Initializable {
      * Update the bar chart and the pie chart
      * @param selected The selected DNA sequence/s that the user wishes to see the results of 
      */
-    private void updateDataDisplays(List<DNASequence> selected){
+    public void updateDataDisplays(List<DNASequence> selected){
         SequenceValidator sequenceValidator = new SequenceValidator();
         SequenceAnalyzer sequenceAnalyzer = new SequenceAnalyzer();
         

@@ -163,7 +163,7 @@ public class AnalyzeController implements Initializable {
     /**
      * To clear the sequence field, id field, and the file format selected with the combobox
      */
-    private void clearField(ActionEvent event){
+    public void clearField(ActionEvent event){
         sequenceField.clear();
         idField.clear();
         fileFormatSlector.setValue(null);
